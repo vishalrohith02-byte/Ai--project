@@ -1,0 +1,9 @@
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.venv/
+venv/
+hr_analytics.db
+.pytest_cache/
+frontend/node_modules/
