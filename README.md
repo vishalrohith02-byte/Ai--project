@@ -1,13 +1,18 @@
 # HR Attrition Insight Generator (HR Pulse AI)
 
-Full-stack, AI-powered HR analytics web application that transforms employee CSV and Excel datasets into interactive workforce insights, machine-learning risk scores, verified Groq AI leadership briefings, and downloadable PDF/CSV executive reports.
+> **Live Website (Railway):** https://hr-attrition-insight-generator-production.up.railway.app  
+> **Demo Login:** `demo@hrpulse.ai` / `DemoPass123!` *(or click **Fill Demo Credentials**, or register your own account)*
+
+Full-stack, AI-powered HR analytics web application that transforms employee CSV and Excel datasets into interactive workforce insights, satisfaction & overtime analysis, machine-learning risk scores, verified AI retention recommendations, and downloadable PDF/CSV/TXT executive reports.
+
+> **Note:** GitHub stores the source code only — because this app runs a **Python FastAPI backend** (`pandas`, `scikit-learn`, `fpdf2`, SQLite), it cannot run on GitHub Pages. Use the live Railway link above or deploy with Docker / Render / Railway.
 
 ## Key Features
 - **Authentication & User Workspaces**: Register and log in with PBKDF2-SHA256 password hashing and JWT sessions. Every account starts with the bundled 210-row synthetic employee dataset loaded in SQLite.
-- **SQLite Database Integration**: Persistent storage for user accounts, uploaded datasets, cleaned employee records with ML risk scores, saved Groq AI reports, and Q&A conversation history (`hr_analytics.db`).
-- **CSV & Excel Upload + Live Explorer**: Drag-and-drop `.csv`, `.xlsx`, and `.xls` upload with schema validation, duplicate/missing-row cleaning notes, searchable/filterable/sortable employee table, and dataset management.
-- **Real Workforce Analytics & ML Risk Scoring**: Computes attrition rates by department, overtime, job satisfaction, tenure bands, and dynamic salary quartiles using `pandas`, plus `scikit-learn` logistic regression risk probabilities and standardized feature drivers.
-- **Groq AI Intelligence Studio**: Generates executive leadership briefings, top 3 statistical risk factors, 3 targeted retention actions, and interactive HR Q&A chat using **aggregate-only payloads** (no `emp_id` or raw personal rows are ever sent to the API). Every AI-quoted number is verified against the computed `pandas` tables.
+- **SQLite Database Integration**: Persistent storage for user accounts, uploaded datasets, cleaned employee records with ML risk scores, saved AI reports, and Q&A conversation history (`hr_analytics.db`).
+- **CSV & Excel Upload + Live Explorer**: Drag-and-drop `.csv`, `.xlsx`, and `.xls` upload with downloadable CSV schema template, validation, duplicate/missing-row cleaning notes, searchable/filterable/sortable employee table, and dataset management.
+- **Interactive Department, Satisfaction & Overtime Analytics**: Computes attrition rates by department, overtime, job satisfaction, satisfaction × overtime cross-tab, tenure bands, and dynamic salary quartiles using `pandas`, plus `scikit-learn` logistic regression risk probabilities and standardized feature drivers.
+- **AI Recommendations & Q&A Studio (Groq + Offline Engine)**: Generates executive leadership briefings, top 3 statistical risk factors, 3 targeted retention actions, and interactive HR Q&A chat using **aggregate-only payloads** (no `emp_id` or raw personal rows are ever sent externally). Works immediately offline with the built-in statistical engine or live with your Groq API key. Every quoted number is verified against the computed `pandas` tables.
 - **PDF, CSV & TXT Report Downloads**: Export formatted executive PDF reports (`fpdf2`), multi-section analytics summary CSVs, scored employee CSVs, and plain-text briefings.
 - **Modern Responsive UI**: Built with React, Vite, Tailwind CSS, Recharts, and Lucide icons with dark/light theme support.
 
@@ -59,8 +64,8 @@ docker build -t hr-attrition-ai .
 docker run -p 8000:8000 -e GROQ_API_KEY=your_key -e AUTH_SECRET=change_me hr-attrition-ai
 ```
 
-### Option 3: Railway / Heroku
-`Procfile` is included (`web: uvicorn server:app --host 0.0.0.0 --port ${PORT:-8000}`). Set `GROQ_API_KEY` and `AUTH_SECRET` in your project variables.
+### Option 3: Railway (Live Deployment)
+`railway.json` and `Procfile` are included (Dockerfile builder with `/api/health` healthcheck). Set optional `GROQ_API_KEY`, `AUTH_SECRET`, and `HR_DB_PATH=/data/hr_analytics.db` (with a volume mounted at `/data`) in Railway service variables.
 
 ## Testing
 - **Offline core & guard tests (15/15)**:
@@ -83,6 +88,7 @@ backend/
   auth.py                  # Password hashing, JWT tokens & user sanitization
   reports.py               # PDF (fpdf2), Summary CSV, Employee CSV & TXT exports
   routes.py                # REST API endpoints (/api/auth, /datasets, /analytics, /ai, /reports)
+railway.json               # Railway Dockerfile deployment & healthcheck config
 frontend/                  # React + Vite + Tailwind + Recharts SPA (+ prebuilt dist/)
 prompts/                   # Versioned Groq system prompts (briefing_v1, briefing_v2, actions_v1)
 data/                      # Synthetic dataset & generator script
