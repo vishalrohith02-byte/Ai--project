@@ -1,6 +1,7 @@
 # HR Attrition Insight Generator (HR Pulse AI)
 
 > **Live Website (Railway):** https://hr-attrition-insight-generator-production.up.railway.app  
+> **AI Learning Portfolio:** [`portfolio.html`](portfolio.html) *(standalone interactive HTML portfolio with pre-linked live app)*  
 > **Demo Login:** `demo@hrpulse.ai` / `DemoPass123!` *(or click **Fill Demo Credentials**, or register your own account)*
 
 Full-stack, AI-powered HR analytics web application that transforms employee CSV and Excel datasets into interactive workforce insights, satisfaction & overtime analysis, machine-learning risk scores, verified AI retention recommendations, and downloadable PDF/CSV/TXT executive reports.
@@ -89,6 +90,7 @@ backend/
   reports.py               # PDF (fpdf2), Summary CSV, Employee CSV & TXT exports
   routes.py                # REST API endpoints (/api/auth, /datasets, /analytics, /ai, /reports)
 railway.json               # Railway Dockerfile deployment & healthcheck config
+portfolio.html             # Standalone AI Learning Portfolio (links to live Railway app)
 frontend/                  # React + Vite + Tailwind + Recharts SPA (+ prebuilt dist/)
 prompts/                   # Versioned Groq system prompts (briefing_v1, briefing_v2, actions_v1)
 data/                      # Synthetic dataset & generator script
