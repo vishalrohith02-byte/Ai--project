@@ -67,7 +67,7 @@ I have completed a first version of my AI mini project, the HR Attrition Insight
 Thank you for your guidance.
 
 Regards,
-[Your Name]</pre><button data-copy="em">Copy email</button></div>
+Vishal</pre><button data-copy="em">Copy email</button></div>
 <div class="card"><h3>Slide outline</h3><ol><li><b>Title:</b> HR Attrition Insight Generator</li><li><b>Problem:</b> why staff turnover is hard to read</li><li><b>Objectives:</b> analyse, score, explain</li><li><b>Architecture:</b> React, FastAPI, SQLite, Groq</li><li><b>Demo:</b> upload to report</li><li><b>Responsible AI:</b> aggregates only, numbers verified</li><li><b>Limits and next steps</b></li></ol></div></div></section>
 
 <section id="project"><h2>5. AI Mini Project</h2><div class="card"><h3>HR Attrition Insight Generator (HR Pulse AI)</h3><p><b>Problem statement:</b> HR teams have employee data but struggle to see where people are leaving, why, and what to do next.</p></div><br><div class="grid">
@@ -90,6 +90,9 @@ const P=[
 $('#pg').innerHTML=P.map(p=>`<div class="card"><h3>${p[0]}</h3><p><b>Before</b> <span class="score">${p[5]}/10</span></p><pre>${p[1]}</pre><p><b>After</b> <span class="score">${p[6]}/10</span></p><pre>${p[2]}</pre><p><b>Output before:</b> ${p[3]}<br><b>Output after:</b> ${p[4]}</p></div>`).join('');
 $('#rg').innerHTML=[["What I learned","Clear context and constraints give better answers, and AI output must be checked before it is trusted."],["AI tools I used","ChatGPT, Gemini and Claude for learning and drafting; Groq inside my project."],["Challenges I faced","Vague prompts, confident but wrong answers, and keeping private employee data out of AI requests."],["Productivity","AI helped me produce first drafts, summaries and debugging ideas faster, leaving more time to test and understand."],["Future goals","Study model evaluation and fairness, learn cloud deployment, and test my project with feedback from real users."]].map(r=>`<div class="card"><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
 let S={};try{S=JSON.parse(localStorage.getItem('portfolio'))||{}}catch(e){}
+if(!S.name)S.name='Vishal';
+if(!S.course)S.course='BE CSE Cyber Security';
+if(!S.college)S.college='Sathyabama Institute of Science and Technology';
 if(!S.link)S.link='https://hr-attrition-insight-generator-production.up.railway.app';
 const ids=['readme','prompts','coding','productivity','project','reflection'],names=['Personal README','Prompt Templates','AI Coding','Productivity','Mini Project','Reflection'];
 $('#nav').innerHTML='<a href="#home">Home</a>'+ids.map((id,i)=>`<a href="#${id}">${names[i]}</a>`).join('');

@@ -13,9 +13,9 @@ Full-stack, AI-powered HR analytics web application that transforms employee CSV
 
 ## 1. Personal README
 
-- **Name:** Vishalsankar *(GitHub: [`vishalrohith02-byte`](https://github.com/vishalrohith02-byte))*
-- **Course:** *[Your Course — replace with your exact course/branch]*
-- **College:** *[Your College — replace with your exact college name]*
+- **Name:** Vishal *(GitHub: [`vishalrohith02-byte`](https://github.com/vishalrohith02-byte))*
+- **Course:** BE CSE Cyber Security
+- **College:** Sathyabama Institute of Science and Technology
 - **Allotted Mini-Project:** **AI-06 — HR Attrition Insight Generator**
 
 ### Technical Skills Learned
